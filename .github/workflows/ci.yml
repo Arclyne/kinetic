@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-build:
+    name: Lint, formato y build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar toolchain (rokit)
+        uses: CompeyDev/setup-rokit@v0.1.2
+
+      - name: Instalar dependencias (wally)
+        run: wally install
+
+      - name: Lint (selene)
+        run: selene src tests
+
+      - name: Formato (StyLua)
+        run: stylua --check src tests examples
+
+      - name: Sourcemap (rojo)
+        run: rojo sourcemap dev.project.json --output sourcemap.json
+
+      - name: Definiciones de tipos de Roblox
+        run: curl -sSL https://raw.githubusercontent.com/JohnnyMorganz/luau-lsp/main/scripts/globalTypes.d.luau -o globalTypes.d.luau
+
+      - name: Type-check (luau-lsp)
+        run: luau-lsp analyze --sourcemap=sourcemap.json --defs=globalTypes.d.luau src
+
+      - name: Validar doc comments (moonwave)
+        run: moonwave-extractor extract src
+
+      - name: Build de la biblioteca
+        run: rojo build default.project.json -o Kinetic.rbxm

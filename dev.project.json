@@ -1,0 +1,36 @@
+{
+	"name": "kinetic-dev",
+	"tree": {
+		"$className": "DataModel",
+
+		"ReplicatedStorage": {
+			"$className": "ReplicatedStorage",
+			"Kinetic": {
+				"$path": "src"
+			},
+			"KineticTests": {
+				"$path": "tests/Kinetic"
+			},
+			"DevPackages": {
+				"$path": "DevPackages"
+			}
+		},
+
+		"StarterPlayer": {
+			"$className": "StarterPlayer",
+			"StarterPlayerScripts": {
+				"$className": "StarterPlayerScripts",
+				"Examples": {
+					"$path": "examples"
+				}
+			}
+		},
+
+		"Workspace": {
+			"$className": "Workspace",
+			"$properties": {
+				"FilteringEnabled": true
+			}
+		}
+	}
+}

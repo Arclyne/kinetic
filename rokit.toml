@@ -1,0 +1,10 @@
+# Herramientas del proyecto. Instalar con: rokit install
+[tools]
+rojo = "rojo-rbx/rojo@7.7.0"
+wally = "UpliftGames/wally@0.3.2"
+stylua = "JohnnyMorganz/StyLua@2.0.2"
+selene = "Kampfkarren/selene@0.28.0"
+# Solo el extractor, para validar los doc comments en CI.
+# El sitio de documentacion lo construye el CLI de npm: `npx moonwave build`.
+moonwave-extractor = "evaera/moonwave@1.4.2"
+luau-lsp = "JohnnyMorganz/luau-lsp@1.60.0"

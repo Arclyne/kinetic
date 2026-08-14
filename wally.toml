@@ -1,0 +1,43 @@
+[package]
+name = "angelgabrielaguilarhernandez/kinetic"
+version = "0.1.0"
+license = "MIT"
+authors = ["Arclyne"]
+registry = "https://github.com/UpliftGames/wally-index"
+description = "Animacion basada en fisica de resortes para objetos vanilla de Roblox."
+# Kinetic escribe en instancias desde el cliente, pero no depende de nada
+# especifico de un realm: sirve en ambos.
+realm = "shared"
+# Se publica solo la libreria (src) + README/CHANGELOG. Todo lo demas es del repo.
+exclude = [
+	"tests",
+	"tests/**",
+	"examples",
+	"examples/**",
+	"plugin",
+	"plugin/**",
+	"plugin.project.json",
+	"docs",
+	"docs/**",
+	"Packages",
+	"Packages/**",
+	"DevPackages",
+	"DevPackages/**",
+	"dev.project.json",
+	"sourcemap.json",
+	"globalTypes.d.luau",
+	"*.rbxl",
+	"*.rbxlx",
+	# Metadata de desarrollo: no le sirve a quien instala el paquete.
+	"rokit.toml",
+	"selene.toml",
+	"stylua.toml",
+	"moonwave.toml",
+	"**/.DS_Store",
+]
+
+[dependencies]
+
+[dev-dependencies]
+jest = "jsdotlua/jest@3.10.0"
+jest-globals = "jsdotlua/jest-globals@3.10.0"

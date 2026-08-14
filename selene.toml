@@ -1,0 +1,8 @@
+std = "roblox"
+
+[lints]
+mixed_table = "allow"
+
+# Los modulos de la fase 1 son contratos: firmas documentadas sin cuerpo. Sus
+# parametros estan sin usar a proposito. Volver a "warn" al cerrar la fase 2.
+unused_variable = "allow"

@@ -1,0 +1,26 @@
+gitRepoUrl = "https://github.com/Arclyne/kinetic"
+gitSourceBranch = "main"
+
+classOrder = ["Kinetic", "Controller", "SpringValue", "Interpolation", "Completion"]
+
+[docusaurus]
+title = "Kinetic"
+tagline = "Animacion basada en fisica de resortes para objetos vanilla de Roblox"
+url = "https://arclyne.github.io"
+baseUrl = "/kinetic/"
+
+[home]
+enabled = true
+includeReadme = true
+
+[[home.features]]
+title = "Vanilla, sin React"
+description = "Escribe directo sobre instancias, atributos o callbacks. Sin ciclo de render, sin hooks, sin dependencias."
+
+[[home.features]]
+title = "Fisica, no duraciones"
+description = "tension, friction y mass en vez de curvas fijas. Interrumpir una animacion a mitad conserva la velocidad, asi que el movimiento nunca salta."
+
+[[home.features]]
+title = "Identica a 30 y a 240 FPS"
+description = "Integrador de paso fijo con acumulador: el mismo recorrido produce el mismo resultado en cualquier maquina."
